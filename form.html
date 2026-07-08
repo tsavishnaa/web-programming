@@ -1,0 +1,81 @@
+
+<html>
+<head>
+    <title>Form Creation</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return alert_msg()">
+    Name: <input type="text" id="name"><br><br> 
+
+Gender:
+<input type="radio" name="gender" value="Male">Male
+
+<input type="radio" name="gender" value="Female">Female 
+
+<br><br>
+    Email: <input type="text" id="email"><br><br>
+
+    Mobile number: <input type="text"id="mobile number"><br><br>
+
+    Password: <input type="password" id="password"><br><br>
+
+<input type="submit" value="Register">
+</form>
+
+<p id="demo""> Welcome </p>
+
+<button onclick="changeText()">Change Text</button><br><br>
+<script>
+
+function alert_msg() {
+    if (document.getElementById("name").value == "")
+ {
+        alert("Enter your Name");
+        return false;
+    }
+let em=document.getElementById("email").value;
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if (em == ""|| !em.match(emailPattern) )
+ {
+        alert("Enter Valid email Id ");
+        return false;
+    }
+
+let mobile = document.getElementById("mobile number").value;
+
+let mobilePattern =/^(\+91|91|0)?[6-9]\d{9}$/;
+
+if (mobile == "" || !mobile.match(mobilePattern)) {
+    alert("Enter your valid Mobile number");
+    return false;
+}
+let pass=document.getElementById("password").value;
+
+    if (pass== ""||pass.length!=6) 
+{
+        alert("Enter your Password");
+        return false;
+    }
+
+    alert("You have entered all the details");
+    
+}
+
+function changeText(){
+
+document.getElementById("demo").style.color="red";
+
+document.getElementById("demo").style.fontSize="30px";
+
+document.getElementById("demo").innerHTML="Welcome yo Computer Technology";
+
+}
+
+</script>
+
+</body>
+</html>
